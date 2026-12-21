@@ -817,6 +817,59 @@ button.button {
 .site-footer p {
   margin: 0;
 }
+.privacy {
+  max-width: 40em;
+  margin-top: var(--g);
+}
+.privacy h2 {
+  margin: 0 0 calc(var(--g) / 4);
+  font-size: 0.8125rem;
+  line-height: var(--g);
+}
+.privacy p {
+  font-size: 0.875rem;
+  color: var(--thread-dim);
+}
+.link-button {
+  margin-top: calc(var(--g) / 4);
+  padding: 0;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.link-button:hover {
+  color: var(--thread);
+}
+/* cookie banner */
+.cookie-banner {
+  position: fixed;
+  right: var(--g);
+  bottom: var(--g);
+  z-index: 20;
+  max-width: 26em;
+  padding: var(--g);
+  background: var(--fabric-deep);
+  border: 1px solid var(--line-major);
+  border-top: 3px solid var(--gold);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.cookie-banner p {
+  margin: 0 0 var(--g);
+  font-size: 0.9375rem;
+}
+@media (max-width: 36em) {
+  .cookie-banner {
+    left: calc(var(--g) / 2);
+    right: calc(var(--g) / 2);
+    bottom: calc(var(--g) / 2);
+    max-width: none;
+  }
+}
 .star {
   color: var(--gold);
   font-weight: 700;

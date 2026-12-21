@@ -1,6 +1,19 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
+  <!-- Consent Mode defaults: analytics off until accepted (js/consent.js) -->
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  var storedConsent = null;
+  try { storedConsent = localStorage.getItem('analytics-consent'); } catch (e) {}
+  gtag('consent', 'default', {
+    analytics_storage: storedConsent === 'granted' ? 'granted' : 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied'
+  });
+  </script>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -292,8 +305,22 @@
     <div class="wrap">
       <p class="label">Hand-built on a 24px grid<span class="star" aria-hidden="true">*</span></p>
       <p class="footnote"><span class="star" aria-hidden="true">*</span>Design inspired by my favourite backpack, the Arc'teryx Aerios 18.</p>
+      <div class="privacy" id="privacy">
+        <h2 class="label">Privacy</h2>
+        <p>If you accept cookies, this site uses Google Analytics to count visits and see which pages get read. If you don't, no analytics cookies are set. Messages from the contact form are delivered by Web3Forms to my inbox, and I only use them to reply. Nothing is sold or shared.</p>
+        <button class="link-button" type="button" data-cookie-settings>Cookie settings</button>
+      </div>
     </div>
   </footer>
+  <div class="cookie-banner" role="region" aria-label="Cookie choice" hidden>
+    <p>I use Google Analytics to see how people find and use this site. Is it OK to set analytics cookies? <a href="#privacy">Privacy</a></p>
+    <div class="actions">
+      <button class="button" type="button" data-consent="granted">Accept</button>
+      <button class="button" type="button" data-consent="denied">Reject</button>
+    </div>
+  </div>
+
+  <script src="js/consent.js" defer></script>
   <script src="js/pocket.js" defer></script>
   <script src="js/name-switch.js" defer></script>
   <script src="js/contact-form.js" defer></script>
