@@ -292,6 +292,48 @@ a:hover {
   width: 100%;
   height: auto;
 }
+/* grab handle: overlaps the top of the panel by 12 units */
+.handle {
+  position: absolute;
+  left: 0;
+  top: calc(-48 / 432 * 100%);
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.handle-strap {
+  fill: none;
+  stroke: var(--cord);
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+.handle-stitch {
+  fill: none;
+  stroke: var(--thread-dim);
+  stroke-opacity: 0.45;
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+.handle-tab {
+  fill: var(--cord);
+}
+.handle-tab-stitch {
+  fill: none;
+  stroke: var(--thread-dim);
+  stroke-opacity: 0.45;
+  stroke-dasharray: 3 3;
+}
+.item-icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .patch-body {
   fill: var(--fabric-deep);
   stroke: var(--line-major);
@@ -395,6 +437,9 @@ a:hover {
   list-style: none;
 }
 .pocket-contents li {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--g) / 2);
   padding-block: calc(var(--g) / 2);
   border-bottom: 1px dashed var(--line-major);
   font-family: var(--font-mono);
@@ -410,7 +455,7 @@ a:hover {
     right: auto;
     transform: none;
     width: min(100%, calc(var(--g) * 14));
-    margin-top: calc(var(--g) * 3);
+    margin-top: calc(var(--g) * 4);
   }
 }
 /* ---------- sections ---------- */

@@ -47,6 +47,13 @@
 
         <!-- pocket: drag or click the pull to open it (js/pocket.js) -->
         <div class="pocket" data-pocket style="--p: 0">
+          <svg class="handle" viewBox="0 0 336 60" aria-hidden="true" focusable="false">
+            <path class="handle-strap" d="M126 52C126 6 210 6 210 52"/>
+            <path class="handle-stitch" d="M126 52C126 6 210 6 210 52"/>
+            <rect class="handle-tab" x="114" y="40" width="24" height="20" rx="2"/>
+            <rect class="handle-tab" x="198" y="40" width="24" height="20" rx="2"/>
+            <path class="handle-tab-stitch" d="M117 43h18v14h-18zM201 43h18v14h-18z"/>
+          </svg>
           <svg class="patch" viewBox="0 0 336 432" aria-hidden="true" focusable="false">
             <defs>
               <pattern id="ripstop" width="12" height="12" patternUnits="userSpaceOnUse">
@@ -72,10 +79,10 @@
           <div class="pocket-contents" id="pocket-contents" inert>
             <p class="label">In the pocket</p>
             <ul>
-              <li>AeroPress</li>
-              <li>Kenilworth Runners vest</li>
-              <li>Hoka Clifton 11s</li>
-              <li>Ben Howard, <i>I Forget Where We Were</i></li>
+              <li><svg class="item-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 2.5h8M9.5 2.5v6M14.5 2.5v6"/><rect x="6.5" y="8.5" width="11" height="10" rx="1"/><path d="M9 12h2M9 15h2M4.5 18.5h15M7.5 18.5v2h9v-2"/></svg><span>AeroPress</span></li>
+              <li><svg class="item-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 3H6c0 4-1 6-2 7.5V21h16V10.5C19 9 18 7 18 3h-2.5c0 3-1.5 5-3.5 5s-3.5-2-3.5-5Z"/><rect x="8.5" y="12.5" width="7" height="5"/></svg><span>Kenilworth Runners vest</span></li>
+              <li><svg class="item-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 16.5V13c0-1 .8-2 2-2h3l2-3 3 1c1 2 3 3.2 6 3.8 1.3.3 2 1.2 2 2.4v1.3Z"/><path d="M3 16.5h18v1.5c0 .6-.4 1-1 1H4c-.6 0-1-.4-1-1ZM10.5 11l1.6 1M12.5 10l1.6 1"/></svg><span>Hoka Clifton 11s</span></li>
+              <li><svg class="item-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M6.5 9.5a6 6 0 0 1 3-3M17.5 14.5a6 6 0 0 1-3 3"/></svg><span>Ben Howard, <i>I Forget Where We Were</i></span></li>
             </ul>
           </div>
 
