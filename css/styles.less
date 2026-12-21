@@ -362,6 +362,7 @@ a:hover { color: var(--thread); }
   font-family: var(--font-mono);
   font-size: 0.875rem;
 }
+.pocket-contents cite { font-style: italic; }
 .pocket-contents li:last-child { border-bottom: 0; }
 
 @media (max-width: 72em) {
@@ -595,13 +596,14 @@ button.button { border: 0; font-size: inherit; cursor: pointer; }
   font: inherit;
   color: var(--thread);
   background: var(--fabric-deep);
-  border: 1px solid var(--line-major);
+  border: 1px solid var(--thread-dim);   /* 5.1:1, inputs need 3:1 */
   border-radius: 0;
 }
 .field textarea { resize: vertical; min-height: calc(var(--g) * 5); }
 .field input:focus-visible,
 .field textarea:focus-visible { outline: 2px solid var(--gold); outline-offset: 0; border-color: var(--gold); }
 .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--g); }
+.form-hint { margin: 0 0 var(--g); font-size: 0.875rem; color: var(--thread-dim); }
 .form-alt { margin: 0; font-size: 0.875rem; color: var(--thread-dim); }
 .form-status { margin: var(--g) 0 0; font-family: var(--font-mono); font-size: 0.875rem; }
 .form-status:empty { display: none; }

@@ -20,12 +20,18 @@
     });
   }
 
+  // keep focused elements clear of the fixed banner (WCAG 2.4.11)
+  function show(visible) {
+    banner.hidden = !visible;
+    document.documentElement.style.scrollPaddingBottom = visible ? (banner.offsetHeight + 24) + 'px' : '';
+  }
+
   function choose(value) {
     try { localStorage.setItem(KEY, value); } catch (e) {}
     gtag('consent', 'update', { analytics_storage: value });
     if (value === 'granted') dataLayer.push({ event: 'cookie_consent_update' });
     else clearGaCookies();
-    banner.hidden = true;
+    show(false);
   }
 
   banner.addEventListener('click', (e) => {
@@ -35,10 +41,10 @@
 
   document.querySelectorAll('[data-cookie-settings]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      banner.hidden = false;
+      show(true);
       banner.querySelector('[data-consent]').focus();
     });
   });
 
-  if (!stored()) banner.hidden = false;
+  if (!stored()) show(true);
 })();
