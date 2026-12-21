@@ -1,0 +1,19 @@
+{
+  "name": "herroweb",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "lessc css/styles.less css/styles.css",
+    "watch": "nodemon --watch css --ext less --exec \"npm run build\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "less": "^4.9.1",
+    "nodemon": "^3.1.14"
+  }
+}
