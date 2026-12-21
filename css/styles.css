@@ -727,6 +727,83 @@ h2 {
   height: 20px;
   flex: none;
 }
+button.button {
+  border: 0;
+  font-size: inherit;
+  cursor: pointer;
+}
+.button[aria-expanded="true"] {
+  background: var(--thread);
+}
+/* contact form */
+.contact-form {
+  max-width: 32em;
+  margin-top: calc(var(--g) * 1.5);
+  padding: var(--g);
+  background: var(--fabric);
+  border: 1px solid var(--line-major);
+}
+.field {
+  margin-bottom: var(--g);
+}
+.field label {
+  display: block;
+  margin-bottom: calc(var(--g) / 4);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--thread-dim);
+}
+.field input,
+.field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: calc(var(--g) / 3) calc(var(--g) / 2);
+  font: inherit;
+  color: var(--thread);
+  background: var(--fabric-deep);
+  border: 1px solid var(--line-major);
+  border-radius: 0;
+}
+.field textarea {
+  resize: vertical;
+  min-height: calc(var(--g) * 5);
+}
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 0;
+  border-color: var(--gold);
+}
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--g);
+}
+.form-alt {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--thread-dim);
+}
+.form-status {
+  margin: var(--g) 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+.form-status:empty {
+  display: none;
+}
+.form-status.is-error {
+  color: #f0a58a;
+}
+.form-status.is-ok {
+  color: var(--gold);
+}
+.form-note {
+  margin: calc(var(--g) / 2) 0 0;
+  font-size: 0.75rem;
+  color: var(--thread-dim);
+}
 .actions {
   display: flex;
   flex-wrap: wrap;
