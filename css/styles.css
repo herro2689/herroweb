@@ -601,6 +601,23 @@ h2 {
 .card .now .label {
   display: block;
 }
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tags li {
+  padding: 2px 8px;
+  border: 1px solid var(--line-major);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--thread);
+  white-space: nowrap;
+}
 .stats {
   display: flex;
   gap: var(--g);
