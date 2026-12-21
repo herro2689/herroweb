@@ -411,6 +411,24 @@ section { padding-block: calc(var(--g) * 4); }
 .band::before { top: calc(var(--g) / 4); }
 .band::after  { bottom: calc(var(--g) / 4); }
 
+/* gold band: dark text and marks, cards stay fabric */
+.band-gold {
+  --seam: rgb(28 27 24 / 0.35);
+  background-color: var(--gold);
+  background-image:
+    linear-gradient(rgb(28 27 24 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(28 27 24 / 0.07) 1px, transparent 1px);
+  background-size: var(--g) var(--g);
+  background-position: -1px -1px;
+  border-color: var(--cord);
+  color: var(--cord);
+}
+.band-gold::before,
+.band-gold::after { border-color: var(--seam); }
+.band-gold .section-head::before { background: var(--cord); }
+.band-gold .card { color: var(--thread); border-color: var(--cord); border-top-color: var(--cord); box-shadow: 0 3px 0 var(--cord); }
+.band-gold :focus-visible { outline-color: var(--cord); }
+
 .section-head {
   display: flex;
   align-items: center;
@@ -480,6 +498,14 @@ h2 {
 .card:has(h3 a):hover { border-color: var(--gold); }
 .card:has(h3 a):hover h3 a { color: var(--gold); text-decoration: underline; }
 .card p { margin: 0; color: var(--thread-dim); }
+.card-link {
+  align-self: flex-start;
+  margin-top: calc(var(--g) / 2);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.card-link .arrow { margin-left: calc(var(--g) / 4); }
 .tags {
   display: flex;
   flex-wrap: wrap;
