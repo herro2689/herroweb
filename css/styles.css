@@ -380,19 +380,6 @@ a:hover {
   fill: var(--cord);
   fill-opacity: 0.55;
 }
-.strap {
-  fill: var(--cord);
-}
-.buckle rect {
-  fill: var(--fabric);
-  stroke: var(--cord);
-  stroke-width: 2;
-}
-.buckle path {
-  stroke: var(--cord);
-  stroke-width: 2;
-  stroke-linecap: round;
-}
 .zip-teeth {
   stroke: var(--thread);
   stroke-opacity: 0.22;
@@ -401,11 +388,6 @@ a:hover {
 }
 .zip-garage {
   fill: var(--cord);
-}
-.patch-loop {
-  stroke: var(--cord);
-  stroke-width: 4;
-  stroke-linecap: round;
 }
 .patch-grid {
   stroke: var(--thread);
@@ -979,15 +961,19 @@ summary.button::-webkit-details-marker {
 details[open] > summary.button {
   background: var(--thread);
 }
-.message[open] {
-  flex-basis: 100%;
+/* the form sits after the button row; the <details> only holds the toggle */
+.contact-form {
+  display: none;
+}
+.contact-panel:has(.message[open]) .contact-form {
+  display: block;
 }
 /* contact form */
 .contact-form {
   max-width: 32em;
   margin-top: calc(var(--g) * 1.5);
   padding: var(--g);
-  background: var(--fabric-deep);
+  background: var(--fabric);
   border: 1px solid var(--line-major);
 }
 .field {
