@@ -7,7 +7,7 @@
   const pull = pocket.querySelector('.zip-pull');
   const svg = pocket.querySelector('.patch');
   const gap = pocket.querySelector('[data-zip-gap]');
-  const closed = pocket.querySelector('[data-zip-closed]');
+  const closed = pocket.querySelectorAll('[data-zip-closed]');
   const contents = pocket.querySelector('.pocket-contents');
 
   const START = 50, END = 300;   // pull travel, in SVG units
@@ -23,7 +23,7 @@
     const h = 9 * Math.min(1, p * 3);          // gap height
     const mid = (24 + x) / 2;
     gap.setAttribute('d', `M24 96Q${mid} ${96 - h} ${x} 96Q${mid} ${96 + h} 24 96Z`);
-    closed.setAttribute('x1', x);
+    closed.forEach((line) => line.setAttribute('x1', x));
     pocket.style.setProperty('--p', p.toFixed(3));
   }
 

@@ -1,4 +1,4 @@
-// Contact form: the Email button shows/hides it; submits to Web3Forms with fetch.
+// Contact form: the toggle button shows/hides it; submits to Web3Forms with fetch.
 (function () {
   const toggle = document.querySelector('[data-form-toggle]');
   const form = document.getElementById('contact-form');
@@ -6,11 +6,21 @@
   const status = form.querySelector('.form-status');
   const submit = form.querySelector('[type="submit"]');
 
-  toggle.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') !== 'true';
+  function setOpen(open) {
     toggle.setAttribute('aria-expanded', String(open));
     form.hidden = !open;
     if (open) form.querySelector('input:not([type="hidden"]):not([name="botcheck"])').focus();
+  }
+
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+
+  // "Tell me about your project" links elsewhere on the page open the form too
+  document.querySelectorAll('[data-form-open]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      setOpen(true);
+      form.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
   });
 
   function setStatus(text, kind) {

@@ -24,13 +24,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Marc Herring, web developer in Warwickshire | iamherro.dev</title>
-  <meta name="description" content="Marc Herring is a web developer in Warwickshire and the Website Technical Officer at Warwick Medical School, building accessible university websites, CMS sites, data tools and analytics.">
+  <meta name="description" content="Web developer in Warwickshire. I build and fix websites, make them accessible to WCAG 2.2 and set up analytics. Free for charities, clubs and community groups.">
   <link rel="canonical" href="https://iamherro.dev/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://iamherro.dev/">
   <meta property="og:site_name" content="iamherro.dev">
   <meta property="og:title" content="Marc Herring, web developer in Warwickshire">
-  <meta property="og:description" content="Website Technical Officer at Warwick Medical School. Accessible university websites, CMS builds, data tools and analytics.">
+  <meta property="og:description" content="I build and fix websites, make them accessible and set up analytics, in Warwickshire or remotely. Free for charities, clubs and community groups.">
   <meta property="og:image" content="https://iamherro.dev/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -64,8 +64,24 @@
           "parentOrganization": { "@type": "CollegeOrUniversity", "name": "University of Warwick", "url": "https://warwick.ac.uk/" }
         },
         "address": { "@type": "PostalAddress", "addressRegion": "Warwickshire", "addressCountry": "GB" },
-        "knowsAbout": ["Web development", "Web accessibility", "WCAG", "HTML", "CSS", "JavaScript", "Content management systems", "Google Analytics 4", "Google Tag Manager", "Python"],
+        "areaServed": [{ "@type": "AdministrativeArea", "name": "Warwickshire" }, { "@type": "Country", "name": "United Kingdom" }],
+        "knowsAbout": ["Web development", "Front-end development", "HTML", "CSS", "LESS", "JavaScript", "Web accessibility", "WCAG 2.2", "Content management systems", "WordPress", "SiteBuilder", "Google Analytics 4", "Google Tag Manager", "Google Search Console", "Looker Studio", "Search engine optimisation", "Python", "PowerShell", "ETL", "APIs", "Git"],
+        "makesOffer": { "@id": "https://iamherro.dev/#services" },
         "sameAs": ["https://www.linkedin.com/in/marcherring/", "https://www.strava.com/athletes/51234571"]
+      },
+      {
+        "@type": "OfferCatalog",
+        "@id": "https://iamherro.dev/#services",
+        "name": "Web development services",
+        "description": "Free for charities, clubs, societies and community groups. Available in Warwickshire and remotely across the UK.",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Website builds", "description": "New websites planned and built from scratch, or on WordPress so you can edit them yourself.", "provider": { "@id": "https://iamherro.dev/#me" } } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Website improvements", "description": "Refactoring and tidying an existing site: faster pages, cleaner code and a structure people can find their way around.", "provider": { "@id": "https://iamherro.dev/#me" } } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Accessibility audits and fixes", "description": "Checking a site against WCAG 2.2 AA, a plain-English report, and fixing what turns up.", "provider": { "@id": "https://iamherro.dev/#me" } } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Analytics setup", "description": "GA4 and Google Tag Manager with a working cookie consent banner, plus Looker Studio dashboards.", "provider": { "@id": "https://iamherro.dev/#me" } } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Search engine optimisation", "description": "Search Console, sitemaps, page titles, metadata and structured data.", "provider": { "@id": "https://iamherro.dev/#me" } } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Training and handover", "description": "Showing you or your volunteers how to keep the site up to date.", "provider": { "@id": "https://iamherro.dev/#me" } } }
+        ]
       },
       {
         "@type": "WebSite",
@@ -100,6 +116,7 @@
       <nav class="site-nav" aria-label="Main">
         <ul>
           <li><a href="#work">Work</a></li>
+          <li><a href="#services">Services</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -121,9 +138,13 @@
           </button>
         </h1>
         <p id="name-switch-hint" class="visually-hidden">Switches between my nickname and my real name.</p>
-        <p class="subtitle">I make university webpages that work for the people who use them, and the people who run them.</p>
+        <p class="subtitle">I make websites that work for the people who use them, and the people who run them.</p>
         <p>Hello 👋 I'm a web developer in Warwickshire. I've worked at the University of Warwick for 10 years. I started out in IT and moved into web five years ago, and I'm now the Website Technical Officer at Warwick Medical School.</p>
-        <a class="button" href="#work">See my recent work</a>
+        <p>I also take on projects for businesses and individuals, and I work for free for charities, clubs and community groups.</p>
+        <div class="hero-actions">
+          <a class="button" href="#work">See my recent work</a>
+          <a class="button button-ghost" href="#services">How I can help</a>
+        </div>
 
         <!-- pocket: drag or click the pull to open it (js/pocket.js) -->
         <div class="pocket" data-pocket style="--p: 0">
@@ -139,20 +160,44 @@
               <pattern id="ripstop" width="12" height="12" patternUnits="userSpaceOnUse">
                 <path d="M12 0V12H0" fill="none" class="patch-grid"/>
               </pattern>
+              <linearGradient id="patch-shade" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" class="shade-edge"/>
+                <stop offset="0.18" class="shade-mid"/>
+                <stop offset="0.82" class="shade-mid"/>
+                <stop offset="1" class="shade-edge"/>
+              </linearGradient>
             </defs>
+            <!-- compression straps, behind the body -->
+            <g class="strap">
+              <rect x="-10" y="226" width="40" height="14" rx="2"/>
+              <rect x="306" y="226" width="40" height="14" rx="2"/>
+            </g>
             <path class="patch-body" d="M0 432V72Q0 0 72 0H264Q336 0 336 72V432Z"/>
             <path fill="url(#ripstop)" d="M0 432V72Q0 0 72 0H264Q336 0 336 72V432Z"/>
-            <path class="patch-stitch" d="M10 422V74Q10 10 74 10H262Q326 10 326 74V422Z"/>
+            <path fill="url(#patch-shade)" d="M0 432V72Q0 0 72 0H264Q336 0 336 72V432Z"/>
+            <path class="patch-stitch" d="M10 388V74Q10 10 74 10H262Q326 10 326 74V388"/>
+            <!-- reinforced base -->
+            <path class="patch-base" d="M0 432V398Q168 382 336 398V432Z"/>
+            <path class="patch-stitch" d="M10 406Q168 391 326 406"/>
+            <path class="patch-stitch" d="M10 424H326"/>
+            <!-- buckles -->
+            <g class="buckle">
+              <rect x="-16" y="222" width="18" height="22" rx="3"/>
+              <rect x="334" y="222" width="18" height="22" rx="3"/>
+              <path d="M-11 228v10M-7 228v10M339 228v10M343 228v10"/>
+            </g>
             <!-- zip -->
             <path class="zip-gap" data-zip-gap d="M24 96Q37 96 50 96Q37 96 24 96Z"/>
             <line class="patch-zip" data-zip-closed x1="50" y1="96" x2="312" y2="96"/>
-            <line class="patch-stitch" x1="24" y1="108" x2="312" y2="108"/>
-            <text class="zip-hint" x="72" y="132">unzip →</text>
+            <line class="zip-teeth" data-zip-closed x1="50" y1="96" x2="312" y2="96"/>
+            <rect class="zip-garage" x="304" y="89" width="18" height="14" rx="4"/>
+            <line class="patch-stitch" x1="24" y1="112" x2="312" y2="112"/>
             <!-- badge -->
             <g class="patch-badge-group">
-              <rect class="patch-badge" x="132" y="192" width="72" height="72"/>
-              <text class="patch-mark" x="168" y="244" text-anchor="middle">h</text>
-              <text class="patch-label" x="168" y="300" text-anchor="middle">IAMHERRO.DEV</text>
+              <rect class="patch-badge" x="132" y="180" width="72" height="72" rx="4"/>
+              <text class="patch-mark" x="168" y="232" text-anchor="middle">h</text>
+              <text class="patch-label" x="168" y="288" text-anchor="middle">IAMHERRO.DEV</text>
+              <path class="patch-loop" d="M150 330h36M150 338h36"/>
             </g>
           </svg>
 
@@ -167,6 +212,7 @@
           </div>
 
           <button class="zip-pull" type="button" aria-controls="pocket-contents" aria-expanded="false" aria-label="Unzip the pocket"></button>
+          <p class="pocket-caption label">Unzip for my top skills</p>
         </div>
       </div>
     </div>
@@ -231,8 +277,58 @@
       </div>
     </section>
 
+
+    <!-- SERVICES -->
+    <section id="services" class="band" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="services-title">How I can help</h2>
+        </div>
+
+        <div class="services-intro">
+          <p>Outside my day job I take on a few projects at a time, for people in Warwickshire or anywhere else remotely. It could be a whole new site, or one job on the site you already have.</p>
+          <p class="free"><strong>Charities, clubs, societies and community groups:</strong> I'll do it for free. It keeps my skills sharp, adds to my portfolio, and means I get to help people doing good work.</p>
+        </div>
+
+        <ul class="services">
+          <li>
+            <svg class="item-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="4.5" width="19" height="15" rx="1"/><path d="M2.5 8.5h19M5 6.5h1M7.5 6.5h1M6 12h7M6 15h4"/></svg>
+            <h3>New websites</h3>
+            <p>Planned, designed and built from scratch. Or on WordPress, if you'd like to edit it yourself.</p>
+          </li>
+          <li>
+            <svg class="item-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 4.5a4.5 4.5 0 0 0-4.3 5.8L3.5 17v3.5H7l6.7-6.7a4.5 4.5 0 0 0 5.8-5.8l-2.8 2.8-2.5-.5-.5-2.5 2.8-2.8a4.5 4.5 0 0 0-2-.5Z"/></svg>
+            <h3>Fixing up an existing site</h3>
+            <p>Refactoring old code, speeding up slow pages and sorting out the structure so people can find things.</p>
+          </li>
+          <li>
+            <svg class="item-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="7" r="1.5"/><path d="M7 10l5 1 5-1M12 11v3.5M12 14.5l-2.5 4M12 14.5l2.5 4"/></svg>
+            <h3>Accessibility</h3>
+            <p>An audit against WCAG 2.2 AA, a report in plain English, and fixes for whatever turns up.</p>
+          </li>
+          <li>
+            <svg class="item-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3.5v17h17.5"/><path d="M7.5 16.5v-4M11.5 16.5v-7M15.5 16.5v-5M19.5 16.5v-10"/></svg>
+            <h3>Analytics</h3>
+            <p>GA4 and Tag Manager set up properly, with a cookie banner that does its job and a dashboard you'll actually look at.</p>
+          </li>
+          <li>
+            <svg class="item-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg>
+            <h3>Being found on Google</h3>
+            <p>Search Console, sitemaps, page titles and structured data, so the right people find you.</p>
+          </li>
+          <li>
+            <svg class="item-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 5.5h6a2.5 2.5 0 0 1 2.5 2.5v12a2 2 0 0 0-2-2H3.5ZM20.5 5.5h-6A2.5 2.5 0 0 0 12 8v12a2 2 0 0 1 2-2h6.5Z"/></svg>
+            <h3>Training and handover</h3>
+            <p>Showing you or your volunteers how to keep the site up to date, with notes to come back to.</p>
+          </li>
+        </ul>
+
+        <p class="services-cta"><a class="button" href="#contact" data-form-open>Tell me about your project</a></p>
+      </div>
+    </section>
+
     <!-- ABOUT -->
-    <section id="about" class="band" aria-labelledby="about-title">
+    <section id="about" aria-labelledby="about-title">
       <div class="wrap">
         <div class="section-head">
           <h2 id="about-title">About</h2>
@@ -313,7 +409,7 @@
           <div class="section-head">
             <h2 id="contact-title">Contact</h2>
           </div>
-          <p>I'm based in Warwickshire. Send me a message, or find me on LinkedIn and Strava.</p>
+          <p>I'm based in Warwickshire and happy to work remotely. Tell me about your project, or find me on LinkedIn and Strava.</p>
           <div class="actions">
             <button class="button" type="button" aria-expanded="false" aria-controls="contact-form" data-form-toggle>
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
@@ -335,7 +431,7 @@
             <input type="hidden" name="from_name" value="iamherro.dev">
             <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-            <p class="form-hint">All fields are required.</p>
+            <p class="form-hint">Name, email and message are required.</p>
             <div class="field">
               <label for="cf-name">Name</label>
               <input id="cf-name" name="name" type="text" autocomplete="name" required>
@@ -345,8 +441,26 @@
               <input id="cf-email" name="email" type="email" autocomplete="email" required>
             </div>
             <div class="field">
-              <label for="cf-message">Message</label>
-              <textarea id="cf-message" name="message" rows="5" required></textarea>
+              <label for="cf-org">Organisation or website <span class="optional">(optional)</span></label>
+              <input id="cf-org" name="organisation" type="text" autocomplete="organization">
+            </div>
+            <div class="field">
+              <label for="cf-help">What do you need help with? <span class="optional">(optional)</span></label>
+              <select id="cf-help" name="help_with">
+                <option value="">Choose one</option>
+                <option>A new website</option>
+                <option>Improving an existing site</option>
+                <option>Accessibility</option>
+                <option>Analytics</option>
+                <option>Being found on Google</option>
+                <option>Something else</option>
+                <option>Just saying hello</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cf-message">Tell me about your project</label>
+              <textarea id="cf-message" name="message" rows="5" required aria-describedby="cf-message-hint"></textarea>
+              <p class="field-hint" id="cf-message-hint">What it is, who it's for, and roughly when you need it. If you're a charity or club, say so.</p>
             </div>
 
             <div class="form-actions">
