@@ -411,23 +411,8 @@ section { padding-block: calc(var(--g) * 4); }
 .band::before { top: calc(var(--g) / 4); }
 .band::after  { bottom: calc(var(--g) / 4); }
 
-/* gold band: dark text and marks, cards stay fabric */
-.band-gold {
-  --seam: rgb(28 27 24 / 0.35);
-  background-color: var(--gold);
-  background-image:
-    linear-gradient(rgb(28 27 24 / 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(28 27 24 / 0.07) 1px, transparent 1px);
-  background-size: var(--g) var(--g);
-  background-position: -1px -1px;
-  border-color: var(--cord);
-  color: var(--cord);
-}
-.band-gold::before,
-.band-gold::after { border-color: var(--seam); }
-.band-gold .section-head::before { background: var(--cord); }
-.band-gold .card { color: var(--thread); border-color: var(--cord); border-top-color: var(--cord); box-shadow: 0 3px 0 var(--cord); }
-.band-gold :focus-visible { outline-color: var(--cord); }
+/* cards on a band sit a shade lighter */
+.band .card { background: var(--fabric); }
 
 .section-head {
   display: flex;
@@ -683,7 +668,7 @@ button.button { border: 0; font-size: inherit; cursor: pointer; }
   max-width: 32em;
   margin-top: calc(var(--g) * 1.5);
   padding: var(--g);
-  background: var(--fabric);
+  background: var(--fabric-deep);
   border: 1px solid var(--line-major);
 }
 .field { margin-bottom: var(--g); }
@@ -702,7 +687,7 @@ button.button { border: 0; font-size: inherit; cursor: pointer; }
   padding: calc(var(--g) / 3) calc(var(--g) / 2);
   font: inherit;
   color: var(--thread);
-  background: var(--fabric-deep);
+  background: var(--fabric);
   border: 1px solid var(--thread-dim);   /* 5.1:1, inputs need 3:1 */
   border-radius: 0;
 }
@@ -710,7 +695,7 @@ button.button { border: 0; font-size: inherit; cursor: pointer; }
 .field select {
   appearance: none;
   padding-right: calc(var(--g) * 1.5);
-  background: var(--fabric-deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23e9b23c' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center / 12px 8px;
+  background: var(--fabric) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23e9b23c' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center / 12px 8px;
 }
 .field .optional { font-weight: 400; }
 .field-hint { margin: calc(var(--g) / 4) 0 0; font-size: 0.8125rem; color: var(--thread-dim); }
