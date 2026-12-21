@@ -1,7 +1,5 @@
-/* Unzippable pocket in the hero.
-   Drag the pull along the zip, click it, or use the keyboard
-   (Enter/Space toggles, arrow keys nudge, Home/End close/open).
-   --p on .pocket runs from 0 (zipped) to 1 (open); CSS does the rest. */
+// Hero pocket. Drag or click the pull; Enter/Space toggles, arrows nudge, Home/End close/open.
+// Sets --p on .pocket (0 closed, 1 open) and CSS does the rest.
 (function () {
   const pocket = document.querySelector('[data-pocket]');
   if (!pocket) return;
@@ -22,14 +20,14 @@
 
   function render() {
     const x = START + (END - START) * p;
-    const h = 9 * Math.min(1, p * 3);          // how wide the gap gapes
+    const h = 9 * Math.min(1, p * 3);          // gap height
     const mid = (24 + x) / 2;
     gap.setAttribute('d', `M24 96Q${mid} ${96 - h} ${x} 96Q${mid} ${96 + h} 24 96Z`);
     closed.setAttribute('x1', x);
     pocket.style.setProperty('--p', p.toFixed(3));
   }
 
-  // Tell assistive tech whether the pocket is open, once it settles.
+  // update ARIA state once it stops moving
   function settle() {
     const open = p >= 0.5;
     pull.setAttribute('aria-expanded', String(open));
@@ -56,7 +54,7 @@
     anim = requestAnimationFrame(step);
   }
 
-  // Convert a pointer position to openness along the zip.
+  // pointer x -> 0..1 along the zip
   function pFromPointer(clientX) {
     const rect = svg.getBoundingClientRect();
     const x = (clientX - rect.left) / rect.width * 336;
@@ -81,8 +79,8 @@
   function endDrag() {
     if (!drag) return;
     if (drag.moved) {
-      suppressClick = true;              // the click that follows a drag isn't a toggle
-      animateTo(p >= 0.5 ? 1 : 0);       // snap to whichever end is nearer
+      suppressClick = true;              // ignore the click that ends a drag
+      animateTo(p >= 0.5 ? 1 : 0);       // snap to nearest end
     }
     drag = null;
   }

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>herro.dev · Marc Herring, web developer near Warwick</title>
-  <meta name="description" content="Marc Herring, web developer based near Warwick, UK. Website Technical Officer at Warwick Medical School: website development, CMS builds, data tools and analytics.">
+  <title>herro.dev · Marc Herring, web development in Warwickshire</title>
+  <meta name="description" content="Marc Herring is a web developer in Warwickshire and the Website Technical Officer at Warwick Medical School.">
   <meta name="theme-color" content="#4b4840">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%234b4840'/%3E%3Cpath d='M0 8H32M0 16H32M0 24H32M8 0V32M16 0V32M24 0V32' stroke='%23efe8d8' stroke-opacity='.35'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23e9b23c' text-anchor='middle'%3Eh%3C/text%3E%3C/svg%3E">
 
@@ -32,13 +32,20 @@
     <!-- HERO -->
     <div class="hero">
       <div class="wrap">
-        <p class="label">Website Technical Officer · Warwick Medical School</p>
-        <h1>herro<span class="tld">.dev</span></h1>
+        <p class="label">Web developer in Warwickshire</p>
+        <h1>
+          <button class="name-switch" type="button" role="switch" aria-checked="false" aria-describedby="name-switch-hint">
+            <span class="name-switch-knob" aria-hidden="true"></span>
+            <span class="name-nick">herro<span class="tld">.dev</span></span>
+            <span class="name-real" hidden>Marc <span class="tld">Herring</span></span>
+          </button>
+        </h1>
+        <p id="name-switch-hint" class="visually-hidden">Switches between my nickname and my real name.</p>
         <p class="subtitle">I make university webpages that work for the people who use them, and the people who run them.</p>
-        <p>Hello 👋 I'm a web developer based near Warwick. I've been at the University of Warwick for 10 years. I came to web from an IT background, and for the last 5 years I've been building and looking after the University's websites: front-end code, CMS builds, analytics and data pipelines.</p>
+        <p>Hello 👋 I'm a web developer in Warwickshire. I've worked at the University of Warwick for 10 years. I started out in IT and moved into web five years ago, and I'm now the Website Technical Officer at Warwick Medical School.</p>
         <a class="button" href="#work">See my work</a>
 
-        <!-- stitched pocket panel, after the ripstop bag: drag or click the pull to unzip it -->
+        <!-- pocket: drag or click the pull to open it (js/pocket.js) -->
         <div class="pocket" data-pocket style="--p: 0">
           <svg class="patch" viewBox="0 0 336 432" aria-hidden="true" focusable="false">
             <defs>
@@ -49,12 +56,12 @@
             <path class="patch-body" d="M0 432V72Q0 0 72 0H264Q336 0 336 72V432Z"/>
             <path fill="url(#ripstop)" d="M0 432V72Q0 0 72 0H264Q336 0 336 72V432Z"/>
             <path class="patch-stitch" d="M10 422V74Q10 10 74 10H262Q326 10 326 74V422Z"/>
-            <!-- zip: the open gap (left of the pull) and the closed teeth (right of it) -->
+            <!-- zip -->
             <path class="zip-gap" data-zip-gap d="M24 96Q37 96 50 96Q37 96 24 96Z"/>
             <line class="patch-zip" data-zip-closed x1="50" y1="96" x2="312" y2="96"/>
             <line class="patch-stitch" x1="24" y1="108" x2="312" y2="108"/>
             <text class="zip-hint" x="72" y="132">unzip →</text>
-            <!-- embroidered monogram -->
+            <!-- badge -->
             <g class="patch-badge-group">
               <rect class="patch-badge" x="132" y="192" width="72" height="72"/>
               <text class="patch-mark" x="168" y="244" text-anchor="middle">h</text>
@@ -65,10 +72,10 @@
           <div class="pocket-contents" id="pocket-contents" inert>
             <p class="label">In the pocket</p>
             <ul>
-              <li><span class="ico" aria-hidden="true">☕</span><span>AeroPress</span></li>
-              <li><span class="ico" aria-hidden="true">🎽</span><span>Kenilworth Runners vest</span></li>
-              <li><span class="ico" aria-hidden="true">👟</span><span>Hoka Clifton 11s</span></li>
-              <li><span class="ico" aria-hidden="true">💿</span><span>Ben Howard, <i>I Forget Where We Were</i></span></li>
+              <li>AeroPress</li>
+              <li>Kenilworth Runners vest</li>
+              <li>Hoka Clifton 11s</li>
+              <li>Ben Howard, <i>I Forget Where We Were</i></li>
             </ul>
           </div>
 
@@ -88,7 +95,7 @@
           <li class="card">
             <span class="label">Warwick Medical School</span>
             <h3><a href="https://warwick.ac.uk/fac/sci/med/">Website restructure<span class="arrow" aria-hidden="true">↗</span></a></h3>
-            <p>I'm leading the technical side of a full restructure of the School's website. Along the way I've built sub-sites for its research institutes, partnerships and studies.</p>
+            <p>I'm leading the technical side of a full restructure of the School's website. I've also built sub-sites for its research institutes, partnerships and studies.</p>
             <ul class="tags" aria-label="Technologies">
               <li>SiteBuilder</li><li>HTML</li><li>CSS</li><li>JS</li>
             </ul>
@@ -96,7 +103,7 @@
           <li class="card">
             <span class="label">Warwick Medical School</span>
             <h3><a href="https://warwick.ac.uk/fac/sci/med/wms-developer-area/researchers-web-app/">Researcher profiles directory<span class="arrow" aria-hidden="true">↗</span></a></h3>
-            <p>A directory of the School's researchers. An ETL pipeline pulls in fresh data every day, so it's always up to date.</p>
+            <p>A directory of the School's researchers, fed by an ETL pipeline that refreshes the data daily.</p>
             <ul class="tags" aria-label="Technologies">
               <li>PowerShell</li><li>ETL</li><li>API</li>
             </ul>
@@ -104,7 +111,7 @@
           <li class="card">
             <span class="label">Warwick Medical School</span>
             <h3><a href="https://warwick.ac.uk/fac/sci/med/study/mrcdtp/faqs/">FAQ search and module A–Z<span class="arrow" aria-hidden="true">↗</span></a></h3>
-            <p>A searchable FAQ system and a filterable A–Z of modules, so people can find what they need quickly.</p>
+            <p>A searchable FAQ system and a filterable A–Z of modules, built inside SiteBuilder.</p>
             <ul class="tags" aria-label="Technologies">
               <li>JS</li><li>API</li><li>SiteBuilder</li>
             </ul>
@@ -112,7 +119,7 @@
           <li class="card">
             <span class="label">Warwick Medical School</span>
             <h3>Analytics and dashboards</h3>
-            <p>I look after the School's GA4, Tag Manager and Search Console, and turn the numbers into dashboards that help staff decide what to do with their content.</p>
+            <p>I manage the School's GA4, Tag Manager and Search Console setup, and build Looker Studio dashboards for staff and senior leaders.</p>
             <ul class="tags" aria-label="Technologies">
               <li>GA4</li><li>GTM</li><li>Search Console</li><li>Looker Studio</li>
             </ul>
@@ -128,7 +135,7 @@
           <li class="card">
             <span class="label">Freelance</span>
             <h3><a href="https://www.hopkinsinteriors.co.uk/">Hopkins Interiors<span class="arrow" aria-hidden="true">↗</span></a></h3>
-            <p>A WordPress site for a local cabinet maker. I took it from first plans to launch, then set up analytics and Search Console.</p>
+            <p>A WordPress site for a local cabinet maker. I planned and built it, then set up analytics and Search Console once it went live.</p>
             <ul class="tags" aria-label="Technologies">
               <li>WordPress</li><li>GA4</li><li>Search Console</li>
             </ul>
@@ -147,12 +154,12 @@
         <div class="about">
           <div>
             <p>These days I lead the technical side of Warwick Medical School's website, sub-sites and staff intranet. Before that, I was technical lead for the WMG website.</p>
-            <p>A lot of the job is people. I work with academics, research groups, professional services teams, students and outside partners. I listen to what they need, explain the options in plain English and find something that works for them and for the people using the site. I also train colleagues so they feel confident looking after their own pages.</p>
-            <p>The part I enjoy most is making complicated information clear, whether that's helping a prospective student find the right course or helping a research team show the world what they do.</p>
+            <p>A lot of the job is people: academics, research groups, professional services, students and outside partners. Most of it is working out what someone actually needs and explaining the options without jargon. I also train colleagues to look after their own pages.</p>
+            <p>What I enjoy most is taking something complicated, like a course structure or a research project, and making it clear.</p>
           </div>
 
           <dl class="spec" aria-label="At a glance">
-            <div><dt>Location</dt><dd>Near Warwick, UK</dd></div>
+            <div><dt>Location</dt><dd>Warwickshire, UK</dd></div>
             <div><dt>Build</dt><dd>HTML, CSS, JavaScript, APIs</dd></div>
             <div><dt>CMS</dt><dd>SiteBuilder, WordPress</dd></div>
             <div><dt>Data</dt><dd>Python, PowerShell, ETL</dd></div>
@@ -173,30 +180,25 @@
 
         <ul class="cards interests">
           <li class="card">
-            <span class="label">Kenilworth Runners</span>
             <h3>Running</h3>
-            <p>My biggest hobby. I've raced all over the country, and I'm strongest over 5k and 10k.</p>
+            <p>My biggest hobby. I run for Kenilworth Runners and race all over the country. 5k and 10k are my best distances.</p>
             <dl class="stats" aria-label="Personal bests">
               <div><dt>5k PB</dt><dd>16:28</dd></div>
               <div><dt>10k PB</dt><dd>34:51</dd></div>
             </dl>
           </li>
           <li class="card">
-            <span class="label">Around the UK</span>
             <h3>Hiking</h3>
-            <p>A couple of trips a year with friends, somewhere new each time. So far:</p>
-            <p class="places">Pen&nbsp;y&nbsp;Fan · Snowdon&nbsp;×2 · Lake&nbsp;District · Peak&nbsp;District · North&nbsp;York&nbsp;Moors · Malverns · Mendips · Shropshire&nbsp;Hills · Chilterns · Cotswolds · North&nbsp;Wessex&nbsp;Downs · Rutland&nbsp;Water</p>
+            <p>A couple of trips a year with friends, somewhere new each time. So far: Pen y Fan, Snowdon (twice), the Lake District, the Peak District, the North York Moors, the Malverns, the Mendips, the Shropshire Hills, the Chilterns, the Cotswolds, the North Wessex Downs and Rutland Water.</p>
           </li>
           <li class="card">
-            <span class="label">Hand-ground, daily</span>
             <h3>Coffee</h3>
-            <p>An AeroPress most mornings, or filter when there's time. If I'm out, it's a flat white.</p>
+            <p>Hand-ground every morning, usually through an AeroPress, sometimes filter. If I'm out, it's a flat white.</p>
           </li>
           <li class="card">
-            <span class="label">To relax</span>
             <h3>Guitar</h3>
-            <p>I play acoustic, mostly working my way through Ben Howard songs.</p>
-<p class="now"><span class="label">Currently playing:</span> Black Flies</p>
+            <p>Acoustic, mostly Ben Howard songs.</p>
+            <p class="now"><span class="label">Currently playing:</span> Black Flies</p>
           </li>
         </ul>
       </div>
@@ -205,12 +207,12 @@
     <!-- CONTACT -->
     <section id="contact" class="contact band" aria-labelledby="contact-title">
       <div class="wrap">
-        <div class="section-head">
-          <h2 id="contact-title">Contact</h2>
-        </div>
         <div class="contact-layout">
         <div class="contact-panel">
-          <p>I'm based near Warwick, in the middle of England. Drop me an email, find my full work history on LinkedIn, or follow my running on Strava.</p>
+          <div class="section-head">
+            <h2 id="contact-title">Contact</h2>
+          </div>
+          <p>I'm based in Warwickshire. Email me, or find me on LinkedIn and Strava.</p>
           <div class="actions">
             <a class="button" href="mailto:marc.herring@outlook.com">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
@@ -226,17 +228,15 @@
             </a>
           </div>
         </div>
-        <!-- UK drawn as grid cells, from Natural Earth coastline data (public domain) -->
+        <!-- UK map, generated from Natural Earth data (public domain) -->
         <figure class="map">
-          <svg viewBox="-2 -2 344 450" role="img" aria-labelledby="map-caption">
+          <svg viewBox="-2 -2 298 450" role="img" aria-labelledby="map-caption">
             <path class="map-ie" d="M56 224h6v6h-6zM64 224h6v6h-6zM72 224h6v6h-6zM48 232h6v6h-6zM56 232h6v6h-6zM64 232h6v6h-6zM48 240h6v6h-6zM56 240h6v6h-6zM64 240h6v6h-6zM48 248h6v6h-6zM56 248h6v6h-6zM48 256h6v6h-6zM8 264h6v6h-6zM16 264h6v6h-6zM24 264h6v6h-6zM32 264h6v6h-6zM40 264h6v6h-6zM48 264h6v6h-6zM56 264h6v6h-6zM80 264h6v6h-6zM8 272h6v6h-6zM16 272h6v6h-6zM24 272h6v6h-6zM32 272h6v6h-6zM40 272h6v6h-6zM48 272h6v6h-6zM56 272h6v6h-6zM64 272h6v6h-6zM72 272h6v6h-6zM80 272h6v6h-6zM88 272h6v6h-6zM96 272h6v6h-6zM16 280h6v6h-6zM24 280h6v6h-6zM32 280h6v6h-6zM40 280h6v6h-6zM48 280h6v6h-6zM56 280h6v6h-6zM64 280h6v6h-6zM72 280h6v6h-6zM80 280h6v6h-6zM88 280h6v6h-6zM96 280h6v6h-6zM16 288h6v6h-6zM24 288h6v6h-6zM32 288h6v6h-6zM40 288h6v6h-6zM48 288h6v6h-6zM56 288h6v6h-6zM64 288h6v6h-6zM72 288h6v6h-6zM80 288h6v6h-6zM88 288h6v6h-6zM96 288h6v6h-6zM16 296h6v6h-6zM24 296h6v6h-6zM32 296h6v6h-6zM40 296h6v6h-6zM48 296h6v6h-6zM56 296h6v6h-6zM64 296h6v6h-6zM72 296h6v6h-6zM80 296h6v6h-6zM88 296h6v6h-6zM96 296h6v6h-6zM24 304h6v6h-6zM32 304h6v6h-6zM40 304h6v6h-6zM48 304h6v6h-6zM56 304h6v6h-6zM64 304h6v6h-6zM72 304h6v6h-6zM80 304h6v6h-6zM88 304h6v6h-6zM96 304h6v6h-6zM24 312h6v6h-6zM32 312h6v6h-6zM40 312h6v6h-6zM48 312h6v6h-6zM56 312h6v6h-6zM64 312h6v6h-6zM72 312h6v6h-6zM80 312h6v6h-6zM88 312h6v6h-6zM96 312h6v6h-6zM104 312h6v6h-6zM24 320h6v6h-6zM32 320h6v6h-6zM40 320h6v6h-6zM48 320h6v6h-6zM56 320h6v6h-6zM64 320h6v6h-6zM72 320h6v6h-6zM80 320h6v6h-6zM88 320h6v6h-6zM96 320h6v6h-6zM16 328h6v6h-6zM24 328h6v6h-6zM32 328h6v6h-6zM40 328h6v6h-6zM48 328h6v6h-6zM56 328h6v6h-6zM64 328h6v6h-6zM72 328h6v6h-6zM80 328h6v6h-6zM88 328h6v6h-6zM96 328h6v6h-6zM16 336h6v6h-6zM24 336h6v6h-6zM32 336h6v6h-6zM40 336h6v6h-6zM48 336h6v6h-6zM56 336h6v6h-6zM64 336h6v6h-6zM72 336h6v6h-6zM80 336h6v6h-6zM88 336h6v6h-6zM8 344h6v6h-6zM16 344h6v6h-6zM24 344h6v6h-6zM32 344h6v6h-6zM40 344h6v6h-6zM48 344h6v6h-6zM56 344h6v6h-6zM64 344h6v6h-6zM72 344h6v6h-6zM80 344h6v6h-6zM88 344h6v6h-6zM8 352h6v6h-6zM16 352h6v6h-6zM24 352h6v6h-6zM32 352h6v6h-6zM40 352h6v6h-6zM48 352h6v6h-6zM56 352h6v6h-6zM64 352h6v6h-6zM8 360h6v6h-6zM16 360h6v6h-6zM24 360h6v6h-6zM32 360h6v6h-6zM40 360h6v6h-6zM48 360h6v6h-6zM16 368h6v6h-6zM24 368h6v6h-6zM32 368h6v6h-6zM40 368h6v6h-6z"/>
             <path class="map-uk" d="M224 0h6v6h-6zM216 8h6v6h-6zM208 16h6v6h-6zM216 16h6v6h-6zM208 24h6v6h-6zM216 24h6v6h-6zM168 72h6v6h-6zM168 80h6v6h-6zM128 88h6v6h-6zM152 88h6v6h-6zM160 88h6v6h-6zM168 88h6v6h-6zM96 96h6v6h-6zM128 96h6v6h-6zM136 96h6v6h-6zM144 96h6v6h-6zM152 96h6v6h-6zM160 96h6v6h-6zM168 96h6v6h-6zM80 104h6v6h-6zM88 104h6v6h-6zM120 104h6v6h-6zM128 104h6v6h-6zM136 104h6v6h-6zM144 104h6v6h-6zM152 104h6v6h-6zM160 104h6v6h-6zM80 112h6v6h-6zM88 112h6v6h-6zM120 112h6v6h-6zM128 112h6v6h-6zM136 112h6v6h-6zM144 112h6v6h-6zM152 112h6v6h-6zM80 120h6v6h-6zM112 120h6v6h-6zM120 120h6v6h-6zM128 120h6v6h-6zM136 120h6v6h-6zM144 120h6v6h-6zM152 120h6v6h-6zM72 128h6v6h-6zM96 128h6v6h-6zM112 128h6v6h-6zM120 128h6v6h-6zM128 128h6v6h-6zM136 128h6v6h-6zM144 128h6v6h-6zM152 128h6v6h-6zM160 128h6v6h-6zM168 128h6v6h-6zM176 128h6v6h-6zM184 128h6v6h-6zM192 128h6v6h-6zM88 136h6v6h-6zM96 136h6v6h-6zM112 136h6v6h-6zM120 136h6v6h-6zM128 136h6v6h-6zM136 136h6v6h-6zM144 136h6v6h-6zM152 136h6v6h-6zM160 136h6v6h-6zM168 136h6v6h-6zM176 136h6v6h-6zM184 136h6v6h-6zM192 136h6v6h-6zM96 144h6v6h-6zM104 144h6v6h-6zM112 144h6v6h-6zM120 144h6v6h-6zM128 144h6v6h-6zM136 144h6v6h-6zM144 144h6v6h-6zM152 144h6v6h-6zM160 144h6v6h-6zM168 144h6v6h-6zM176 144h6v6h-6zM184 144h6v6h-6zM192 144h6v6h-6zM112 152h6v6h-6zM120 152h6v6h-6zM128 152h6v6h-6zM136 152h6v6h-6zM144 152h6v6h-6zM152 152h6v6h-6zM160 152h6v6h-6zM168 152h6v6h-6zM176 152h6v6h-6zM184 152h6v6h-6zM192 152h6v6h-6zM104 160h6v6h-6zM112 160h6v6h-6zM120 160h6v6h-6zM128 160h6v6h-6zM136 160h6v6h-6zM144 160h6v6h-6zM152 160h6v6h-6zM160 160h6v6h-6zM168 160h6v6h-6zM176 160h6v6h-6zM184 160h6v6h-6zM88 168h6v6h-6zM96 168h6v6h-6zM104 168h6v6h-6zM112 168h6v6h-6zM120 168h6v6h-6zM128 168h6v6h-6zM136 168h6v6h-6zM144 168h6v6h-6zM152 168h6v6h-6zM160 168h6v6h-6zM168 168h6v6h-6zM176 168h6v6h-6zM104 176h6v6h-6zM120 176h6v6h-6zM128 176h6v6h-6zM136 176h6v6h-6zM144 176h6v6h-6zM152 176h6v6h-6zM160 176h6v6h-6zM168 176h6v6h-6zM176 176h6v6h-6zM112 184h6v6h-6zM120 184h6v6h-6zM128 184h6v6h-6zM136 184h6v6h-6zM144 184h6v6h-6zM152 184h6v6h-6zM160 184h6v6h-6zM168 184h6v6h-6zM176 184h6v6h-6zM104 192h6v6h-6zM112 192h6v6h-6zM120 192h6v6h-6zM128 192h6v6h-6zM136 192h6v6h-6zM144 192h6v6h-6zM152 192h6v6h-6zM160 192h6v6h-6zM168 192h6v6h-6zM176 192h6v6h-6zM184 192h6v6h-6zM96 200h6v6h-6zM112 200h6v6h-6zM128 200h6v6h-6zM136 200h6v6h-6zM144 200h6v6h-6zM152 200h6v6h-6zM160 200h6v6h-6zM168 200h6v6h-6zM176 200h6v6h-6zM184 200h6v6h-6zM192 200h6v6h-6zM112 208h6v6h-6zM120 208h6v6h-6zM136 208h6v6h-6zM144 208h6v6h-6zM152 208h6v6h-6zM160 208h6v6h-6zM168 208h6v6h-6zM176 208h6v6h-6zM184 208h6v6h-6zM192 208h6v6h-6zM200 208h6v6h-6zM112 216h6v6h-6zM136 216h6v6h-6zM144 216h6v6h-6zM152 216h6v6h-6zM160 216h6v6h-6zM168 216h6v6h-6zM176 216h6v6h-6zM184 216h6v6h-6zM192 216h6v6h-6zM200 216h6v6h-6zM88 224h6v6h-6zM96 224h6v6h-6zM128 224h6v6h-6zM136 224h6v6h-6zM144 224h6v6h-6zM152 224h6v6h-6zM160 224h6v6h-6zM168 224h6v6h-6zM176 224h6v6h-6zM184 224h6v6h-6zM192 224h6v6h-6zM200 224h6v6h-6zM208 224h6v6h-6zM72 232h6v6h-6zM80 232h6v6h-6zM88 232h6v6h-6zM96 232h6v6h-6zM104 232h6v6h-6zM128 232h6v6h-6zM136 232h6v6h-6zM144 232h6v6h-6zM152 232h6v6h-6zM160 232h6v6h-6zM168 232h6v6h-6zM176 232h6v6h-6zM184 232h6v6h-6zM192 232h6v6h-6zM200 232h6v6h-6zM208 232h6v6h-6zM72 240h6v6h-6zM80 240h6v6h-6zM88 240h6v6h-6zM96 240h6v6h-6zM104 240h6v6h-6zM128 240h6v6h-6zM136 240h6v6h-6zM144 240h6v6h-6zM168 240h6v6h-6zM176 240h6v6h-6zM184 240h6v6h-6zM192 240h6v6h-6zM200 240h6v6h-6zM208 240h6v6h-6zM64 248h6v6h-6zM72 248h6v6h-6zM80 248h6v6h-6zM88 248h6v6h-6zM96 248h6v6h-6zM104 248h6v6h-6zM112 248h6v6h-6zM160 248h6v6h-6zM168 248h6v6h-6zM176 248h6v6h-6zM184 248h6v6h-6zM192 248h6v6h-6zM200 248h6v6h-6zM208 248h6v6h-6zM216 248h6v6h-6zM56 256h6v6h-6zM64 256h6v6h-6zM72 256h6v6h-6zM80 256h6v6h-6zM88 256h6v6h-6zM96 256h6v6h-6zM104 256h6v6h-6zM112 256h6v6h-6zM160 256h6v6h-6zM168 256h6v6h-6zM176 256h6v6h-6zM184 256h6v6h-6zM192 256h6v6h-6zM200 256h6v6h-6zM208 256h6v6h-6zM216 256h6v6h-6zM224 256h6v6h-6zM64 264h6v6h-6zM72 264h6v6h-6zM88 264h6v6h-6zM96 264h6v6h-6zM104 264h6v6h-6zM168 264h6v6h-6zM176 264h6v6h-6zM184 264h6v6h-6zM192 264h6v6h-6zM200 264h6v6h-6zM208 264h6v6h-6zM216 264h6v6h-6zM224 264h6v6h-6zM232 264h6v6h-6zM176 272h6v6h-6zM184 272h6v6h-6zM192 272h6v6h-6zM200 272h6v6h-6zM208 272h6v6h-6zM216 272h6v6h-6zM224 272h6v6h-6zM232 272h6v6h-6zM240 272h6v6h-6zM176 280h6v6h-6zM184 280h6v6h-6zM192 280h6v6h-6zM200 280h6v6h-6zM208 280h6v6h-6zM216 280h6v6h-6zM224 280h6v6h-6zM232 280h6v6h-6zM240 280h6v6h-6zM176 288h6v6h-6zM184 288h6v6h-6zM192 288h6v6h-6zM200 288h6v6h-6zM208 288h6v6h-6zM216 288h6v6h-6zM224 288h6v6h-6zM232 288h6v6h-6zM240 288h6v6h-6zM176 296h6v6h-6zM184 296h6v6h-6zM192 296h6v6h-6zM200 296h6v6h-6zM208 296h6v6h-6zM216 296h6v6h-6zM224 296h6v6h-6zM232 296h6v6h-6zM240 296h6v6h-6zM144 304h6v6h-6zM152 304h6v6h-6zM160 304h6v6h-6zM168 304h6v6h-6zM176 304h6v6h-6zM184 304h6v6h-6zM192 304h6v6h-6zM200 304h6v6h-6zM208 304h6v6h-6zM216 304h6v6h-6zM224 304h6v6h-6zM232 304h6v6h-6zM240 304h6v6h-6zM248 304h6v6h-6zM144 312h6v6h-6zM152 312h6v6h-6zM160 312h6v6h-6zM168 312h6v6h-6zM176 312h6v6h-6zM184 312h6v6h-6zM192 312h6v6h-6zM200 312h6v6h-6zM208 312h6v6h-6zM216 312h6v6h-6zM224 312h6v6h-6zM232 312h6v6h-6zM240 312h6v6h-6zM264 312h6v6h-6zM152 320h6v6h-6zM160 320h6v6h-6zM168 320h6v6h-6zM176 320h6v6h-6zM184 320h6v6h-6zM192 320h6v6h-6zM200 320h6v6h-6zM208 320h6v6h-6zM216 320h6v6h-6zM224 320h6v6h-6zM232 320h6v6h-6zM240 320h6v6h-6zM248 320h6v6h-6zM256 320h6v6h-6zM264 320h6v6h-6zM272 320h6v6h-6zM152 328h6v6h-6zM160 328h6v6h-6zM168 328h6v6h-6zM176 328h6v6h-6zM184 328h6v6h-6zM192 328h6v6h-6zM200 328h6v6h-6zM208 328h6v6h-6zM216 328h6v6h-6zM224 328h6v6h-6zM232 328h6v6h-6zM240 328h6v6h-6zM248 328h6v6h-6zM256 328h6v6h-6zM264 328h6v6h-6zM272 328h6v6h-6zM280 328h6v6h-6zM152 336h6v6h-6zM160 336h6v6h-6zM168 336h6v6h-6zM176 336h6v6h-6zM184 336h6v6h-6zM192 336h6v6h-6zM200 336h6v6h-6zM208 336h6v6h-6zM216 336h6v6h-6zM224 336h6v6h-6zM232 336h6v6h-6zM240 336h6v6h-6zM248 336h6v6h-6zM256 336h6v6h-6zM264 336h6v6h-6zM272 336h6v6h-6zM280 336h6v6h-6zM144 344h6v6h-6zM152 344h6v6h-6zM160 344h6v6h-6zM168 344h6v6h-6zM176 344h6v6h-6zM184 344h6v6h-6zM192 344h6v6h-6zM200 344h6v6h-6zM208 344h6v6h-6zM216 344h6v6h-6zM224 344h6v6h-6zM232 344h6v6h-6zM240 344h6v6h-6zM248 344h6v6h-6zM256 344h6v6h-6zM264 344h6v6h-6zM272 344h6v6h-6zM280 344h6v6h-6zM128 352h6v6h-6zM136 352h6v6h-6zM144 352h6v6h-6zM152 352h6v6h-6zM160 352h6v6h-6zM168 352h6v6h-6zM176 352h6v6h-6zM184 352h6v6h-6zM192 352h6v6h-6zM200 352h6v6h-6zM208 352h6v6h-6zM216 352h6v6h-6zM224 352h6v6h-6zM232 352h6v6h-6zM240 352h6v6h-6zM248 352h6v6h-6zM256 352h6v6h-6zM264 352h6v6h-6zM272 352h6v6h-6zM120 360h6v6h-6zM128 360h6v6h-6zM136 360h6v6h-6zM144 360h6v6h-6zM152 360h6v6h-6zM160 360h6v6h-6zM168 360h6v6h-6zM176 360h6v6h-6zM184 360h6v6h-6zM192 360h6v6h-6zM200 360h6v6h-6zM208 360h6v6h-6zM216 360h6v6h-6zM224 360h6v6h-6zM232 360h6v6h-6zM240 360h6v6h-6zM248 360h6v6h-6zM256 360h6v6h-6zM264 360h6v6h-6zM152 368h6v6h-6zM160 368h6v6h-6zM168 368h6v6h-6zM176 368h6v6h-6zM184 368h6v6h-6zM192 368h6v6h-6zM200 368h6v6h-6zM208 368h6v6h-6zM216 368h6v6h-6zM224 368h6v6h-6zM232 368h6v6h-6zM240 368h6v6h-6zM248 368h6v6h-6zM256 368h6v6h-6zM176 376h6v6h-6zM184 376h6v6h-6zM192 376h6v6h-6zM200 376h6v6h-6zM208 376h6v6h-6zM216 376h6v6h-6zM224 376h6v6h-6zM232 376h6v6h-6zM240 376h6v6h-6zM248 376h6v6h-6zM256 376h6v6h-6zM264 376h6v6h-6zM272 376h6v6h-6zM152 384h6v6h-6zM160 384h6v6h-6zM168 384h6v6h-6zM176 384h6v6h-6zM184 384h6v6h-6zM192 384h6v6h-6zM200 384h6v6h-6zM208 384h6v6h-6zM216 384h6v6h-6zM224 384h6v6h-6zM232 384h6v6h-6zM240 384h6v6h-6zM248 384h6v6h-6zM256 384h6v6h-6zM264 384h6v6h-6zM272 384h6v6h-6zM144 392h6v6h-6zM152 392h6v6h-6zM160 392h6v6h-6zM168 392h6v6h-6zM176 392h6v6h-6zM184 392h6v6h-6zM192 392h6v6h-6zM200 392h6v6h-6zM208 392h6v6h-6zM216 392h6v6h-6zM224 392h6v6h-6zM232 392h6v6h-6zM240 392h6v6h-6zM248 392h6v6h-6zM256 392h6v6h-6zM264 392h6v6h-6zM136 400h6v6h-6zM144 400h6v6h-6zM152 400h6v6h-6zM160 400h6v6h-6zM168 400h6v6h-6zM176 400h6v6h-6zM184 400h6v6h-6zM192 400h6v6h-6zM200 400h6v6h-6zM208 400h6v6h-6zM216 400h6v6h-6zM224 400h6v6h-6zM232 400h6v6h-6zM240 400h6v6h-6zM248 400h6v6h-6zM136 408h6v6h-6zM144 408h6v6h-6zM152 408h6v6h-6zM160 408h6v6h-6zM184 408h6v6h-6zM192 408h6v6h-6zM128 416h6v6h-6zM136 416h6v6h-6zM144 416h6v6h-6zM152 416h6v6h-6zM160 416h6v6h-6zM120 424h6v6h-6zM128 424h6v6h-6z"/>
             <circle class="map-ring" cx="211.0" cy="347.0" r="14"/>
             <rect class="map-pin" x="207" y="343" width="8" height="8"/>
-            <rect class="map-tag" x="227" y="336" width="72" height="21"/>
-            <text class="map-label" x="233.0" y="351.0">Warwick</text>
           </svg>
-          <figcaption id="map-caption" class="label">Based near Warwick, UK · 52.28° N, 1.58° W</figcaption>
+          <figcaption id="map-caption" class="label">Based in Warwickshire, UK</figcaption>
         </figure>
         </div>
       </div>
@@ -246,10 +246,11 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <p class="label">herro.dev · this site is hand-built on a 24px grid<span class="star" aria-hidden="true">*</span></p>
+      <p class="label">Hand-built on a 24px grid<span class="star" aria-hidden="true">*</span></p>
       <p class="footnote"><span class="star" aria-hidden="true">*</span>Design inspired by my favourite backpack, the Arc'teryx Aerios 18.</p>
     </div>
   </footer>
   <script src="js/pocket.js" defer></script>
+  <script src="js/name-switch.js" defer></script>
 </body>
 </html>

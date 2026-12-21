@@ -1,9 +1,6 @@
-/* ============================================================
-   herro – base styles
-   Everything sits on a 24px grid (--g), like graph paper.
-   Minor lines every 1g, major lines every 5g.
-   ============================================================ */
-/* ---------- fonts (self-hosted, SIL Open Font Licence: see /fonts) ---------- */
+/* herro – styles
+   Everything is sized on a 24px grid (--g). Minor lines every 1g, major every 5g. */
+/* ---------- fonts (OFL, see /fonts) ---------- */
 @font-face {
   font-family: "Space Grotesk";
   src: url("../fonts/space-grotesk-latin-wght-normal.woff2") format("woff2");
@@ -50,7 +47,7 @@
   /* grid */
   --g: 24px;
   --major: calc(var(--g) * 5);
-  /* palette (from the ripstop backpack) */
+  /* palette */
   --fabric: #4b4840;
   /* taupe background */
   --fabric-deep: #3d3a33;
@@ -62,9 +59,7 @@
   --gold: #e9b23c;
   /* accent – 4.7:1 */
   --cord: #1c1b18;
-  /* black cord detail */
   --line-minor: rgba(239, 232, 216, 0.1);
-  /* borders and dividers */
   --line-major: rgba(239, 232, 216, 0.22);
   /* type */
   --font-display: "Space Grotesk", "IBM Plex Sans", system-ui, sans-serif;
@@ -92,7 +87,6 @@ body {
   font-family: var(--font-sans);
   font-size: 1.0625rem;
   line-height: var(--g);
-  /* text sits on the grid lines */
   color: var(--thread);
   background-color: var(--fabric);
   background-image: linear-gradient(var(--line-major) 1px, transparent 1px), linear-gradient(90deg, var(--line-major) 1px, transparent 1px), linear-gradient(var(--line-minor) 1px, transparent 1px), linear-gradient(90deg, var(--line-minor) 1px, transparent 1px);
@@ -104,7 +98,6 @@ svg {
   display: block;
   max-width: 100%;
 }
-/* even out ragged lines: balanced headings, no one-word last lines */
 h1,
 h2,
 h3,
@@ -125,7 +118,6 @@ a:hover {
   outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
-/* hidden visually but still read by screen readers */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -151,7 +143,6 @@ a:hover {
   width: min(100% - var(--g) * 2, var(--max));
   margin-inline: auto;
 }
-/* small monospace labels, like the print on the bag */
 .label {
   font-family: var(--font-mono);
   font-size: 0.8125rem;
@@ -160,7 +151,6 @@ a:hover {
   color: var(--thread-dim);
 }
 /* ---------- header ---------- */
-/* a solid band like the bag's top pocket, with a stitched seam below */
 .site-header {
   position: relative;
   padding-block: calc(var(--g) / 2);
@@ -230,17 +220,49 @@ a:hover {
   overflow: hidden;
 }
 .hero h1 {
-  margin: var(--g) 0;
+  margin: var(--g) 0 calc(var(--g) * 2);
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(2.5rem, 7vw, 4.5rem);
-  line-height: calc(var(--g) * 4);
+  font-size: clamp(2.25rem, 6vw, 3.75rem);
+  line-height: 1.1;
   color: var(--gold);
   letter-spacing: -0.03em;
 }
+/* title switch: herro.dev / Marc Herring (js/name-switch.js) */
+.name-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0.14em 0.5em 0.14em 0.14em;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  background: var(--fabric-deep);
+  border: 2px solid var(--line-major);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.name-switch[aria-checked="true"] {
+  flex-direction: row-reverse;
+  padding: 0.14em 0.14em 0.14em 0.5em;
+}
+.name-switch:hover {
+  border-color: var(--gold);
+}
+.name-switch-knob {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: inset 0 -0.06em 0 rgba(0, 0, 0, 0.25);
+}
+.name-switch[aria-checked="true"] .name-switch-knob {
+  background: var(--thread);
+}
 .hero .subtitle {
   max-width: 24em;
-  margin: calc(var(--g) * -1) 0 calc(var(--g) * 1.5);
+  margin: 0 0 calc(var(--g) * 1.5);
   font-family: var(--font-display);
   font-weight: 500;
   font-size: 1.5rem;
@@ -255,11 +277,10 @@ a:hover {
   line-height: calc(var(--g) * 1.5);
   color: var(--thread);
 }
-/* stitched ripstop pocket panel, like the front of the bag.
-   --p is how far it's unzipped (0 closed, 1 open), set by js/pocket.js */
+/* pocket: --p is set by js/pocket.js, 0 = closed, 1 = open */
 .pocket {
   --pull-x: calc(50 + 250 * var(--p));
-  /* pull position in SVG units (50 to 300) */
+  /* SVG units */
   position: absolute;
   top: 50%;
   right: max(var(--g), (100% - var(--max)) / 2);
@@ -325,7 +346,7 @@ a:hover {
 .patch-badge-group {
   opacity: calc(1 - var(--p) * 2.5);
 }
-/* the gold pull: a real button with a 44px target, drawn as a 12 x 36 tab */
+/* 44px hit area, 12x36 visible tab */
 .zip-pull {
   position: absolute;
   top: calc(84 / 432 * 100%);
@@ -355,7 +376,6 @@ a:hover {
 .zip-pull:active {
   cursor: grabbing;
 }
-/* what's inside: fades in as the pocket opens */
 .pocket-contents {
   position: absolute;
   top: calc(144 / 432 * 100%);
@@ -375,8 +395,6 @@ a:hover {
   list-style: none;
 }
 .pocket-contents li {
-  display: flex;
-  gap: calc(var(--g) / 4);
   padding-block: calc(var(--g) / 2);
   border-bottom: 1px dashed var(--line-major);
   font-family: var(--font-mono);
@@ -385,12 +403,6 @@ a:hover {
 .pocket-contents li:last-child {
   border-bottom: 0;
 }
-.pocket-contents .ico {
-  flex: none;
-  width: 1.75em;
-  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
-}
-/* narrower screens: the pocket sits under the intro instead of beside it */
 @media (max-width: 72em) {
   .pocket {
     position: relative;
@@ -405,8 +417,6 @@ a:hover {
 section {
   padding-block: calc(var(--g) * 4);
 }
-/* solid bands for the text-heavy sections, like the plain panels on the bag,
-   with a stitched seam just inside the top and bottom edges */
 .band {
   position: relative;
   background: var(--fabric-deep);
@@ -425,7 +435,6 @@ section {
 .band::after {
   bottom: calc(var(--g) / 4);
 }
-/* plain headings: a gold square and plenty of space do the separating */
 .section-head {
   display: flex;
   align-items: center;
@@ -473,7 +482,7 @@ h2 {
   font-size: 1.1875rem;
   line-height: var(--g);
 }
-/* linked cards: the title link stretches to cover the whole card */
+/* whole card is clickable */
 .card:has(h3 a) {
   position: relative;
 }
@@ -524,7 +533,6 @@ h2 {
   font-size: 0.75rem;
   color: var(--thread-dim);
 }
-/* off the clock: smaller cards, four across on wide screens */
 .interests {
   grid-template-columns: repeat(4, 1fr);
 }
@@ -544,11 +552,6 @@ h2 {
 }
 .card .now .label {
   display: block;
-}
-.card .places {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  color: var(--thread);
 }
 .stats {
   display: flex;
@@ -615,7 +618,12 @@ h2 {
   max-width: 38em;
   margin: 0 0 var(--g);
 }
-/* contact: text and buttons on the left, the grid-cell map on the right */
+.contact {
+  padding-block: calc(var(--g) * 3);
+}
+.contact .section-head {
+  margin-bottom: var(--g);
+}
 .contact-layout {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -631,11 +639,12 @@ h2 {
   margin: 0;
 }
 .map svg {
-  width: calc(var(--g) * 12);
+  width: calc(var(--g) * 9);
   height: auto;
 }
 .map figcaption {
-  margin-top: calc(var(--g) / 2);
+  margin-top: calc(var(--g) / 4);
+  text-align: center;
 }
 .map-uk {
   fill: var(--thread);
@@ -652,16 +661,6 @@ h2 {
   fill: none;
   stroke: var(--gold);
   stroke-width: 2;
-}
-.map-tag {
-  fill: var(--fabric-deep);
-  stroke: var(--gold);
-}
-.map-label {
-  fill: var(--gold);
-  font-family: var(--font-mono);
-  font-weight: 600;
-  font-size: 14px;
 }
 .button {
   display: inline-flex;
@@ -709,7 +708,6 @@ h2 {
     scroll-behavior: auto;
   }
 }
-/* the ".dev" in the logo and title, in thread colour */
 .tld {
   color: var(--thread);
 }
